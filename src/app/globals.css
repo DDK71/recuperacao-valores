@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Padrão Digital de Governo (gov.br) — tokens visuais oficiais
+   Fonte declarada no DS: Rawline (fallbacks Raw / Raleway / Verdana)
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Rawline", "Raw", "Raleway", Verdana, Arial, sans-serif;
+
+  --color-gov-blue: #1351b4; /* --blue-warm-vivid-70  (interativo) */
+  --color-gov-blue-mid: #0c326f; /* --blue-warm-vivid-80  (alternativa) */
+  --color-gov-blue-dark: #071d41; /* --blue-warm-vivid-90  (superfície escura) */
+  --color-gov-blue-tint: #e7effa; /* painéis auxiliares */
+  --color-gov-blue-soft: #d4e5ff;
+  --color-gov-yellow: #ffcd07; /* --yellow-vivid-20 */
+  --color-gov-yellow-soft: #fff5c2;
+  --color-gov-green: #168821;
+  --color-gov-green-soft: #e3f5e1;
+  --color-gov-red: #e52207;
+  --color-gov-red-soft: #fde0db;
+  --color-gov-ink: #333333; /* texto principal */
+  --color-gov-muted: #565656; /* texto secundário */
+  --color-gov-line: #cccccc; /* bordas */
+  --color-gov-desk: #f0f0f0; /* fundo de superfície */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-gov-desk);
+    color: var(--color-gov-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--color-gov-blue-dark);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gov-blue);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-gov-yellow);
+  }
+}
+
+/* ---------------------------------- utilitários tipográficos ------- */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.link-gov {
+  color: var(--color-gov-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-gov:hover {
+  color: var(--color-gov-blue-mid);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 90;
+  background: var(--color-gov-yellow);
+  color: var(--color-gov-blue-dark);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------------------------------- botões ------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.12s ease;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-gov-blue);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-gov-blue-mid);
+}
+.btn-yellow {
+  background: var(--color-gov-yellow);
+  color: var(--color-gov-blue-dark);
+}
+.btn-yellow:hover:not(:disabled) {
+  background: #e6b900;
+}
+.btn-outline {
+  background: #fff;
+  color: var(--color-gov-blue);
+  border-color: var(--color-gov-blue);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--color-gov-blue-tint);
+}
+.btn-outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+.btn-outline-light:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.btn-lg {
+  min-height: 52px;
+  font-size: 17px;
+  padding: 0.8rem 1.9rem;
+}
+.btn-block {
+  width: 100%;
+}
+
+/* ---------------------------------- formulários -------------------- */
+.field-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-gov-ink);
+  margin-bottom: 0.35rem;
+}
+.field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #a6a6a6;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-gov-ink);
+  font-size: 16px; /* impede o zoom automático no iOS */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: #8a8a8a;
+}
+.field:focus {
+  border-color: var(--color-gov-blue);
+  box-shadow: 0 0 0 3px rgba(19, 81, 180, 0.22);
+  outline: none;
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-gov-red);
+  background: #fdf5f4;
+}
+.field[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(229, 34, 7, 0.22);
+}
+.field-hint {
+  font-size: 13px;
+  color: var(--color-gov-muted);
+  margin-top: 0.3rem;
+}
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-gov-red);
+  margin-top: 0.35rem;
+}
+.field-ok {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f6b1a;
+  margin-top: 0.35rem;
+}
+
+/* ---------------------------------- painéis ------------------------ */
+.box {
+  background: #fff;
+  border: 1px solid var(--color-gov-line);
+  border-top: 4px solid var(--color-gov-blue);
+  padding: 1.2rem;
+}
+.box-tint {
+  background: var(--color-gov-blue-tint);
+}
+.box-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-gov-blue);
+  margin-bottom: 0.65rem;
+}
+
+.alert {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.alert-error {
+  background: var(--color-gov-red-soft);
+  border-color: var(--color-gov-red);
+}
+.alert-info {
+  background: var(--color-gov-blue-tint);
+  border-color: var(--color-gov-blue);
+}
+.alert-success {
+  background: var(--color-gov-green-soft);
+  border-color: var(--color-gov-green);
+}
+.alert-warning {
+  background: var(--color-gov-yellow-soft);
+  border-color: #d9ad00;
+}
+
+/* ---------------------------------- movimento ---------------------- */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #e8e8e8 25%,
+    #f6f6f6 37%,
+    #e8e8e8 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes slide-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+.progress-indeterminate > span {
+  display: block;
+  width: 34%;
+  height: 100%;
+  background: var(--color-gov-blue);
+  animation: slide-bar 1.4s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------- impressão (comprovante) -------- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .box,
+  .print-sheet {
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+}
