@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FlagBR, GovBrMark, LogoPlaceholder, SealPlaceholder } from "./brand";
+import { FlagBR, GovBrMark } from "./brand";
 
 const NAV_ITEMS = [
   { label: "Início", href: "/" },
@@ -54,15 +54,8 @@ export function SiteHeader() {
             </span>
           </Link>
 
+          {/* Placeholders de logo/selo removidos daqui */}
           <div className="flex items-center gap-3">
-            <LogoPlaceholder
-              label="Logo do órgão"
-              className="hidden h-11 w-36 md:flex"
-            />
-            <SealPlaceholder
-              label="Selo"
-              className="hidden h-11 w-11 lg:flex"
-            />
             <Link href="/consulta" className="btn btn-outline min-h-[40px] px-4 text-sm">
               Entrar
             </Link>
@@ -170,20 +163,7 @@ export function SiteFooter() {
             <GovBrMark className="text-[30px] text-white" />
             <FlagBR className="h-6 w-auto" />
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <LogoPlaceholder
-              label="Logo do órgão"
-              className="h-12 w-40 border-white/40 bg-white/10"
-            />
-            <SealPlaceholder
-              label="Selo oficial"
-              className="h-12 w-12 border-white/40 bg-white/10"
-            />
-            <SealPlaceholder
-              label="Brasão"
-              className="h-12 w-12 border-white/40 bg-white/10"
-            />
-          </div>
+          {/* Bloco de placeholders do rodapé removido daqui */}
         </div>
 
         <div className="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-3">
